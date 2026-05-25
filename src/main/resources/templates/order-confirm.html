@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>購入確認画面 | Cytech EC.</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .page-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; color: #222; }
+        .confirm-info { font-size: 13px; color: #333; line-height: 2.2; margin-bottom: 32px; }
+        .confirm-info p span { font-weight: 500; }
+        .btn-row { display: flex; gap: 12px; margin-top: 8px; }
+        .btn-edit {
+            padding: 10px 24px;
+            background-color: #dc3545;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-edit:hover { background-color: #bb2d3b; }
+        .btn-buy {
+            padding: 10px 24px;
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-buy:hover { background-color: #0b5ed7; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <p class="page-title">購入確認画面</p>
+
+    <div class="confirm-info">
+        <p>名前：<span th:text="${orderForm.name}"></span></p>
+        <p>住所：<span th:text="${orderForm.address}"></span></p>
+        <p>アパート名：<span th:text="${orderForm.apartment}"></span></p>
+        <div th:each="item : ${cartItems}">
+            <p>商品名：<span th:text="${item.productName}"></span></p>
+            <p>個数：<span th:text="${item.quantity}"></span></p>
+        </div>
+        <p>合計金額：<span th:text="${totalPrice}"></span> 円</p>
+    </div>
+
+    <div class="btn-row">
+        <form th:action="@{/order/input}" method="get">
+            <button type="submit" class="btn-edit">編集</button>
+        </form>
+        <form th:action="@{/order/complete}" method="post">
+            <button type="submit" class="btn-buy">購入</button>
+        </form>
+    </div>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+</body>
+</html>

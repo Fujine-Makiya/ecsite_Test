@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.sss.cytech.mapper.UserMapper">
+
+    <select id="findByEmail" parameterType="String" resultType="User">
+        SELECT * FROM users WHERE email = #{email}
+    </select>
+
+    <insert id="insert" parameterType="User">
+        INSERT INTO users (name, email, password, role)
+        VALUES (#{name}, #{email}, #{password}, 'ROLE_USER')
+    </insert>
+
+    <update id="update" parameterType="User">
+        UPDATE users
+        SET name = #{name}, name_kana = #{nameKana}, phone = #{phone}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

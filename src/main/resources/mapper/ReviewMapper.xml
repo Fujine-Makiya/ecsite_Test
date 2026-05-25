@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.sss.cytech.mapper.ReviewMapper">
+
+    <select id="findByProductId" parameterType="Integer" resultType="Review">
+        SELECT r.*
+        FROM reviews r
+        WHERE r.product_id = #{productId}
+        ORDER BY r.created_at DESC
+    </select>
+
+    <insert id="insert" parameterType="Review">
+        INSERT INTO reviews (user_id, user_name, product_id, rating, comment)
+        VALUES (#{userId}, #{userName}, #{productId}, #{rating}, #{comment})
+    </insert>
+
+</mapper>

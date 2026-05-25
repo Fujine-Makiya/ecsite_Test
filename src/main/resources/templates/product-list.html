@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品一覧 | Cytech EC.</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .page-title {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: flex-start;
+        }
+
+        .product-card {
+            width: calc(25% - 15px);
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #222;
+            display: block;
+            transition: box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .product-img-placeholder {
+            width: 100%;
+            aspect-ratio: 450 / 300;
+            background-color: #d8d8d8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 450 / 300;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 10px 12px 14px;
+        }
+
+        .product-name {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .product-maker {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .product-price {
+            font-size: 13px;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        .no-product {
+            font-size: 14px;
+            color: #666;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <p class="page-title">商品一覧画面</p>
+
+    <div th:if="${#lists.isEmpty(products)}" class="no-product">
+        <p>商品が見つかりませんでした。</p>
+    </div>
+
+    <div class="product-grid">
+        <a th:each="product : ${products}"
+           th:href="@{/products/{id}(id=${product.id})}"
+           class="product-card">
+
+            <div class="product-img-placeholder"
+                 th:if="${product.imagePath == null or product.imagePath == ''}">
+                450 × 300
+            </div>
+            <img class="product-img"
+                 th:unless="${product.imagePath == null or product.imagePath == ''}"
+                 th:src="@{/images/__${product.imagePath}__}"
+                 th:alt="${product.name}">
+
+            <div class="product-info">
+                <p class="product-name" th:text="${product.name}"></p>
+                <p class="product-maker" th:text="${product.maker}"></p>
+                <p class="product-price">
+                    ¥<span th:text="${product.price}"></span><br>
+                    ¥<span th:text="${product.taxIncludedPrice}"></span>（税込）
+                </p>
+            </div>
+        </a>
+    </div>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+</body>
+</html>

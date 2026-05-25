@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>購入完了画面 | Cytech EC.</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .page-title { font-size: 20px; font-weight: 600; margin-bottom: 20px; color: #222; }
+        .complete-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 40px;
+        }
+        .order-info {
+            font-size: 13px;
+            color: #333;
+            line-height: 2.4;
+            margin-bottom: 60px;
+        }
+        .btn-wrap {
+            text-align: center;
+        }
+        .btn-top {
+            padding: 10px 32px;
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-top:hover { background-color: #0b5ed7; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <p class="page-title">購入完了画面</p>
+
+    <p class="complete-title">注文完了</p>
+
+    <div class="order-info">
+        <div th:each="item : ${order.orderItems}">
+            <p>画像：</p>
+            <p>商品名：<span th:text="${item.productId}"></span></p>
+            <p>数量：<span th:text="${item.quantity}"></span></p>
+            <p>税込価格：<span th:text="${item.price}"></span> 円</p>
+        </div>
+        <p>住所：<span th:text="${order.address}"></span></p>
+    </div>
+
+    <div class="btn-wrap">
+        <a th:href="@{/top}" class="btn-top">TOP画面に戻る</a>
+    </div>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+</body>
+</html>

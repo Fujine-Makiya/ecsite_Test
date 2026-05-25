@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>カート追加画面 | Cytech EC.</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .page-title { font-size: 15px; font-weight: 500; margin-bottom: 20px; color: #222; }
+        .cart-add-layout {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+        .product-img-placeholder {
+            width: 340px;
+            min-width: 340px;
+            aspect-ratio: 450 / 300;
+            background-color: #d8d8d8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 13px;
+            border-radius: 6px;
+        }
+        .product-img {
+            width: 340px;
+            min-width: 340px;
+            aspect-ratio: 450 / 300;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .product-info {
+            font-size: 13px;
+            color: #333;
+            line-height: 2.4;
+        }
+        .btn-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .btn-blue {
+            padding: 10px 24px;
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-blue:hover { background-color: #0b5ed7; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <p class="page-title">カート追加画面</p>
+
+    <div class="cart-add-layout" th:if="${product != null}">
+        <div class="product-img-placeholder"
+             th:if="${product.imagePath == null or product.imagePath == ''}">
+            450 × 300
+        </div>
+        <img class="product-img"
+             th:unless="${product.imagePath == null or product.imagePath == ''}"
+             th:src="@{/images/__${product.imagePath}__}"
+             th:alt="${product.name}">
+
+        <div class="product-info">
+            <p>商品名：<span th:text="${product.name}"></span></p>
+            <p>個数：1</p>
+            <p>カート内の合計（税込）：<span th:text="${totalPrice}"></span> 円</p>
+        </div>
+    </div>
+
+    <div class="btn-row">
+        <a th:href="@{/order/input}" class="btn-blue">レジに進む</a>
+        <a th:href="@{/cart}" class="btn-blue">カートに移動</a>
+        <a th:href="@{/top}" class="btn-blue">TOP画面に戻る</a>
+    </div>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+</body>
+</html>

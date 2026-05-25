@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>購入詳細画面 | Cytech EC.</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .page-title { font-size: 15px; font-weight: 500; margin-bottom: 20px; color: #222; }
+        .section-title { font-size: 13px; color: #333; margin-bottom: 12px; }
+        .radio-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .radio-card.active { border-color: #0d6efd; border-width: 2px; }
+        .radio-card input[type="radio"] { margin-top: 4px; accent-color: #0d6efd; }
+        .card-fields { flex: 1; }
+        .field-row { margin-bottom: 10px; }
+        .field-row label { display: block; font-size: 12px; color: #555; margin-bottom: 4px; }
+        .field-row input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+            color: #333;
+        }
+        .field-row input:focus { border-color: #0d6efd; }
+        .field-row input:disabled { background: #f5f5f5; }
+        .error-msg { color: red; font-size: 12px; margin-top: 4px; }
+        .payment-section { margin-top: 28px; }
+        .payment-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .payment-card.active { border-color: #0d6efd; border-width: 2px; }
+        .payment-card input[type="radio"] { margin-top: 8px; accent-color: #0d6efd; }
+        .payment-fields { flex: 1; }
+        .payment-row { margin-bottom: 10px; }
+        .payment-row input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+        }
+        .payment-row input.short { max-width: 160px; }
+        .payment-row input:focus { border-color: #0d6efd; }
+        .payment-row input:disabled { background: #f5f5f5; }
+        .btn-confirm {
+            margin-top: 24px;
+            padding: 10px 32px;
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-confirm:hover { background-color: #0b5ed7; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <p class="page-title">購入詳細画面</p>
+
+    <form th:action="@{/order/confirm}" th:object="${orderForm}" method="post">
+
+        <p class="section-title">&lt;受け取り場所&gt;</p>
+
+        <div class="radio-card active" id="addr-card-1" onclick="selectCard('addr', 1)">
+            <input type="radio" name="addressSelect" id="addr1" value="1" checked>
+            <div class="card-fields">
+                <div class="field-row">
+                    <label>名前:</label>
+                    <input type="text" th:field="*{name}">
+                    <p class="error-msg" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+                </div>
+                <div class="field-row">
+                    <label>住所</label>
+                    <input type="text" th:field="*{address}" placeholder="住所">
+                    <p class="error-msg" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></p>
+                </div>
+                <div class="field-row">
+                    <label>アパート名等</label>
+                    <input type="text" th:field="*{apartment}" placeholder="アパート名等">
+                </div>
+            </div>
+        </div>
+
+        <div class="radio-card" id="addr-card-2" onclick="selectCard('addr', 2)">
+            <input type="radio" name="addressSelect" id="addr2" value="2">
+            <div class="card-fields">
+                <div class="field-row">
+                    <label>名前:</label>
+                    <input type="text" placeholder="" disabled>
+                </div>
+                <div class="field-row">
+                    <label>住所</label>
+                    <input type="text" placeholder="住所" disabled>
+                </div>
+                <div class="field-row">
+                    <label>アパート名等</label>
+                    <input type="text" placeholder="アパート名等" disabled>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-section">
+            <p class="section-title">&lt;お支払い情報&gt;</p>
+
+            <div class="payment-card active" id="card-card-1" onclick="selectCard('card', 1)">
+                <input type="radio" name="cardSelect" id="card1" value="1" checked>
+                <div class="payment-fields">
+                    <div class="payment-row">
+                        <input type="text" th:field="*{cardNumber}" placeholder="カード番号">
+                        <p class="error-msg" th:if="${#fields.hasErrors('cardNumber')}" th:errors="*{cardNumber}"></p>
+                    </div>
+                    <div class="payment-row">
+                        <input type="text" th:field="*{cardExpiry}" placeholder="有効期限 DD/YY" class="short">
+                        <p class="error-msg" th:if="${#fields.hasErrors('cardExpiry')}" th:errors="*{cardExpiry}"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-card" id="card-card-2" onclick="selectCard('card', 2)">
+                <input type="radio" name="cardSelect" id="card2" value="2">
+                <div class="payment-fields">
+                    <div class="payment-row">
+                        <input type="text" placeholder="カード番号" disabled>
+                    </div>
+                    <div class="payment-row">
+                        <input type="text" placeholder="有効期限 DD/YY" class="short" disabled>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-confirm">確認</button>
+    </form>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+<script>
+function selectCard(group, num) {
+    var prefix = group === 'addr' ? 'addr-card-' : 'card-card-';
+    var radioPrefix = group === 'addr' ? 'addr' : 'card';
+    var total = 2;
+    for (var i = 1; i <= total; i++) {
+        var card = document.getElementById(prefix + i);
+        var radio = document.getElementById(radioPrefix + i);
+        if (i === num) {
+            card.classList.add('active');
+            radio.checked = true;
+        } else {
+            card.classList.remove('active');
+            radio.checked = false;
+        }
+    }
+}
+</script>
+
+</body>
+</html>

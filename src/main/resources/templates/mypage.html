@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>マイページ | Cytech EC.</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .page-title { font-size: 20px; font-weight: 600; margin-bottom: 24px; color: #222; }
+        .info-table { font-size: 14px; color: #333; line-height: 2.6; }
+        .info-table dt { color: #666; font-size: 13px; }
+        .info-table dd { font-weight: 500; color: #222; margin-left: 0; margin-bottom: 12px; }
+        .btn-back {
+            margin-top: 32px;
+            padding: 10px 32px;
+            background-color: #dc3545;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-back:hover { background-color: #bb2d3b; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <p class="page-title">マイページ</p>
+
+    <dl class="info-table">
+        <dt>名前</dt>
+        <dd th:text="${user.name}"></dd>
+
+        <dt>ひらがな表記</dt>
+        <dd th:text="${user.nameKana} ?: '未設定'"></dd>
+
+        <dt>電話番号</dt>
+        <dd th:text="${user.phone} ?: '未設定'"></dd>
+    </dl>
+
+    <a th:href="@{/top}" class="btn-back">戻る</a>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+</body>
+</html>

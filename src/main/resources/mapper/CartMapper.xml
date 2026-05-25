@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.sss.cytech.mapper.CartMapper">
+
+    <select id="findByUserId" parameterType="Integer" resultType="CartItem">
+        SELECT
+            ci.id,
+            ci.user_id,
+            ci.product_id,
+            ci.quantity,
+            p.name AS product_name,
+            p.maker,
+            p.price,
+            p.stock,
+            p.image_path
+        FROM cart_items ci
+        INNER JOIN products p ON ci.product_id = p.id
+        WHERE ci.user_id = #{userId}
+        ORDER BY ci.id ASC
+    </select>
+
+    <select id="findByUserIdAndProductId" resultType="CartItem">
+        SELECT * FROM cart_items
+        WHERE user_id = #{userId} AND product_id = #{productId}
+    </select>
+
+    <insert id="insert" parameterType="CartItem">
+        INSERT INTO cart_items (user_id, product_id, quantity)
+        VALUES (#{userId}, #{productId}, #{quantity})
+    </insert>
+
+    <update id="updateQuantity">
+        UPDATE cart_items
+        SET quantity = #{quantity}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Integer">
+        DELETE FROM cart_items WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByUserId" parameterType="Integer">
+        DELETE FROM cart_items WHERE user_id = #{userId}
+    </delete>
+
+</mapper>

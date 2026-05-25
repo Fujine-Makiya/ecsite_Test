@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>口コミ投稿画面 | Cytech EC.</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .page-title { font-size: 20px; font-weight: 600; margin-bottom: 24px; color: #222; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; color: #333; margin-bottom: 6px; }
+        .form-group input[type="text"],
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            color: #333;
+        }
+        .form-group input:focus,
+        .form-group select:focus { border-color: #0d6efd; }
+        .form-group select { max-width: 120px; }
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            color: #333;
+            resize: vertical;
+            min-height: 120px;
+        }
+        .form-group textarea:focus { border-color: #0d6efd; }
+        .char-count { font-size: 12px; color: #888; margin-top: 4px; text-align: right; }
+        .char-count.over { color: red; }
+        .error-msg { color: red; font-size: 12px; margin-top: 4px; }
+        .file-row {
+            width: 100%;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: #555;
+        }
+        .btn-submit-wrap { text-align: center; margin-top: 20px; }
+        .btn-submit {
+            padding: 10px 48px;
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .btn-submit:hover { background-color: #0b5ed7; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <p class="page-title">口コミ投稿画面</p>
+
+    <form th:action="@{/reviews/new}" th:object="${reviewForm}" method="post">
+        <input type="hidden" th:field="*{productId}">
+
+        <div class="form-group">
+            <label>ユーザー名（必須）</label>
+            <input type="text" th:field="*{userName}" placeholder="ユーザー名">
+            <p class="error-msg" th:if="${#fields.hasErrors('userName')}" th:errors="*{userName}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>評価</label>
+            <select th:field="*{rating}">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+            <p class="error-msg" th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>コメント（300文字以内）</label>
+            <textarea th:field="*{comment}" id="commentArea" maxlength="300"
+                      oninput="updateCount()"></textarea>
+            <p class="char-count" id="charCount">0 / 300</p>
+            <p class="error-msg" th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}"></p>
+        </div>
+
+        <div class="form-group">
+            <div class="file-row">
+                <input type="file" name="imageFile">
+            </div>
+        </div>
+
+        <div class="btn-submit-wrap">
+            <button type="submit" class="btn-submit">投稿</button>
+        </div>
+    </form>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+<script>
+function updateCount() {
+    var area = document.getElementById('commentArea');
+    var count = document.getElementById('charCount');
+    var len = area.value.length;
+    count.textContent = len + ' / 300';
+    if (len >= 300) {
+        count.classList.add('over');
+    } else {
+        count.classList.remove('over');
+    }
+}
+</script>
+
+</body>
+</html>

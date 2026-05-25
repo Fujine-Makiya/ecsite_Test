@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品詳細 | Cytech EC.</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .page-title { font-size: 15px; font-weight: 500; margin-bottom: 20px; color: #222; }
+        .detail-layout {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+        .detail-left {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+        .product-img-placeholder {
+            width: 280px;
+            min-width: 280px;
+            aspect-ratio: 450 / 300;
+            background-color: #d8d8d8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 13px;
+            border-radius: 6px;
+        }
+        .product-img {
+            width: 280px;
+            min-width: 280px;
+            aspect-ratio: 450 / 300;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .product-meta { font-size: 13px; color: #333; line-height: 2; }
+        .detail-sidebar { width: 200px; min-width: 200px; }
+        .btn-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+        .btn-cart:hover { background-color: #0b5ed7; }
+        .sidebar-label { font-size: 13px; color: #333; margin-bottom: 6px; font-weight: 500; }
+        .sidebar-select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+        .sidebar-info { font-size: 13px; color: #333; line-height: 2.2; }
+        .review-section { border-top: 1px solid #e0e0e0; padding-top: 20px; }
+        .review-title { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+        .review-item {
+            font-size: 13px;
+            color: #333;
+            line-height: 2;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .review-item:last-child { border-bottom: none; }
+        .no-review { font-size: 13px; color: #888; margin-bottom: 20px; }
+        .stars { color: #f5a623; font-size: 16px; letter-spacing: 2px; }
+        .stars-empty { color: #ddd; font-size: 16px; letter-spacing: 2px; }
+        .btn-row { display: flex; gap: 160px; margin-top: 20px; }
+        .btn-purchase {
+            padding: 10px 24px;
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-purchase:hover { background-color: #0b5ed7; }
+        .btn-review {
+            padding: 10px 24px;
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-review:hover { background-color: #0b5ed7; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <p class="page-title">商品詳細画面</p>
+
+    <div th:if="${product != null}">
+        <div class="detail-layout">
+            <div class="detail-left">
+                <div class="product-img-placeholder"
+                     th:if="${product.imagePath == null or product.imagePath == ''}">
+                    450 × 300
+                </div>
+                <img class="product-img"
+                     th:unless="${product.imagePath == null or product.imagePath == ''}"
+                     th:src="@{/images/__${product.imagePath}__}"
+                     th:alt="${product.name}">
+
+                <div class="product-meta">
+                    <p>商品名：<span th:text="${product.name}"></span></p>
+                    <p>メーカー名：<span th:text="${product.maker}"></span></p>
+                    <p>価格：<span th:text="${product.price}"></span> 円</p>
+                    <p>税込価格：<span th:text="${product.taxIncludedPrice}"></span> 円</p>
+                    <p>在庫数：<span th:text="${product.stock}"></span></p>
+                </div>
+            </div>
+
+            <div class="detail-sidebar">
+                <form th:action="@{/cart/add}" method="post">
+                    <input type="hidden" name="productId" th:value="${product.id}">
+                    <button type="submit" class="btn-cart">カートに入れる</button>
+                </form>
+                <p class="sidebar-label">数量：</p>
+                <select class="sidebar-select">
+                    <option th:each="i : ${#numbers.sequence(1, product.stock)}"
+                            th:value="${i}" th:text="${i}"></option>
+                </select>
+                <div class="sidebar-info">
+                    <p>価格：<span th:text="${product.price}"></span> 円</p>
+                    <p>税込価格：<span th:text="${product.taxIncludedPrice}"></span> 円</p>
+                    <p>在庫表示：<span th:text="${product.stock}"></span> 点</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-section">
+            <p class="review-title">&lt;口コミ&gt;</p>
+
+            <p class="no-review" th:if="${#lists.isEmpty(reviews)}">口コミはありません</p>
+
+            <div th:each="review : ${reviews}" class="review-item">
+                <p>ユーザー名：<span th:text="${review.userName}"></span>
+                   &nbsp;&nbsp;&nbsp;
+                   投稿日時：<span th:text="${#temporals.format(review.createdAt, 'yyyy/MM/dd HH:mm')}"></span>
+                </p>
+                <p>コメント：<span th:text="${review.comment}"></span></p>
+                <p>評価：
+                    <span th:each="i : ${#numbers.sequence(1, 5)}">
+                        <span class="stars" th:if="${i <= review.rating}">★</span>
+                        <span class="stars-empty" th:if="${i > review.rating}">★</span>
+                    </span>
+                </p>
+            </div>
+
+            <div class="btn-row">
+                <form th:action="@{/order/input}" method="get">
+                    <input type="hidden" name="productId" th:value="${product.id}">
+                    <button type="submit" class="btn-purchase">単品購入</button>
+                </form>
+                <a th:href="@{/reviews/new(productId=${product.id})}" class="btn-review">口コミ投稿</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+</body>
+</html>

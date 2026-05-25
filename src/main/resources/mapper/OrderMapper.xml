@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.sss.cytech.mapper.OrderMapper">
+
+    <insert id="insertOrder" parameterType="Order" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO orders (user_id, name, address, apartment, card_number, card_expiry, total_price)
+        VALUES (#{userId}, #{name}, #{address}, #{apartment}, #{cardNumber}, #{cardExpiry}, #{totalPrice})
+    </insert>
+
+    <insert id="insertOrderItem" parameterType="OrderItem">
+        INSERT INTO order_items (order_id, product_id, quantity, price)
+        VALUES (#{orderId}, #{productId}, #{quantity}, #{price})
+    </insert>
+
+</mapper>

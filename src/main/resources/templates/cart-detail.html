@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>カート詳細画面 | Cytech EC.</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .page-title { font-size: 15px; font-weight: 500; margin-bottom: 20px; color: #222; }
+        .cart-item-row {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .product-img-placeholder {
+            width: 260px;
+            min-width: 260px;
+            aspect-ratio: 450 / 300;
+            background-color: #d8d8d8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 13px;
+            border-radius: 6px;
+        }
+        .product-img {
+            width: 260px;
+            min-width: 260px;
+            aspect-ratio: 450 / 300;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .item-info {
+            flex: 1;
+            font-size: 13px;
+            color: #333;
+            line-height: 1.8;
+        }
+        .item-info p { margin-bottom: 6px; }
+        .qty-label { font-size: 13px; color: #333; margin-bottom: 4px; }
+        .qty-select {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            min-width: 80px;
+        }
+        .btn-delete {
+            margin-top: 6px;
+            padding: 7px 20px;
+            background-color: #dc3545;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            display: block;
+        }
+        .btn-delete:hover { background-color: #bb2d3b; }
+        .total-row {
+            text-align: right;
+            font-size: 15px;
+            font-weight: 600;
+            color: #222;
+            padding: 20px 0 10px;
+        }
+        .bottom-btn-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .btn-checkout {
+            padding: 11px 36px;
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-checkout:hover { background-color: #0b5ed7; }
+        .btn-continue {
+            padding: 11px 24px;
+            background-color: #6c757d;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-continue:hover { background-color: #5a6268; }
+        .empty-msg { font-size: 14px; color: #666; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <p class="page-title">カート詳細画面</p>
+
+    <div th:if="${#lists.isEmpty(cartItems)}" class="empty-msg">
+        <p>カートに商品がありません。</p>
+        <a th:href="@{/products}">商品一覧へ</a>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(cartItems)}">
+
+        <div th:each="item : ${cartItems}" class="cart-item-row">
+            <div class="product-img-placeholder"
+                 th:if="${item.imagePath == null or item.imagePath == ''}">
+                450 × 300
+            </div>
+            <img class="product-img"
+                 th:unless="${item.imagePath == null or item.imagePath == ''}"
+                 th:src="@{/images/__${item.imagePath}__}"
+                 th:alt="${item.productName}">
+
+            <div class="item-info">
+                <p>商品名：<span th:text="${item.productName}"></span></p>
+                <p class="qty-label">数量</p>
+                <form th:action="@{/cart/update}" method="post" style="display:inline">
+                    <input type="hidden" name="cartItemId" th:value="${item.id}">
+                    <select name="quantity" class="qty-select" onchange="this.form.submit()">
+                        <option th:each="i : ${#numbers.sequence(1, item.stock)}"
+                                th:value="${i}" th:text="${i}"
+                                th:selected="${i == item.quantity}"></option>
+                    </select>
+                </form>
+                <form th:action="@{/cart/delete}" method="post">
+                    <input type="hidden" name="cartItemId" th:value="${item.id}">
+                    <button type="submit" class="btn-delete">削除</button>
+                </form>
+                <p style="margin-top:10px">価格：<span th:text="${item.price}"></span> 円</p>
+                <p>消費税込み金額：<span th:text="${item.taxIncludedPrice}"></span> 円</p>
+            </div>
+        </div>
+
+        <div class="total-row">
+            合計金額：<span th:text="${totalPrice}"></span> 円
+        </div>
+
+        <div class="bottom-btn-row">
+            <a th:href="@{/products}" class="btn-continue">買い物を続ける</a>
+            <a th:href="@{/order/input}" class="btn-checkout">レジに進む</a>
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{fragments/header :: footer}"></div>
+
+</body>
+</html>
